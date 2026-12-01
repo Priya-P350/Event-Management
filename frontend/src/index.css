@@ -2,16 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Sleek Custom Cursor Pointer Defaults */
-@media (pointer: fine) {
-  html, body, button, a, [role="button"], .cursor-pointer {
-    cursor: none !important;
-  }
-  input, textarea, select, [contenteditable="true"] {
-    cursor: text !important;
-  }
-}
-
 :root {
   /* Bioluminescent Deep Ocean Color Tokens */
   --ocean-abyss: #020817;
@@ -269,4 +259,81 @@
   background: #0284c7;
   border-color: #38bdf8;
   box-shadow: 0 0 8px rgba(56, 189, 248, 0.4);
+}
+
+/* Native HTML <dialog> Modal & Scroll Containment */
+dialog.ocean-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.ocean-dialog::backdrop {
+  background: rgba(2, 8, 23, 0.78);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Native HTML <details> / <summary> Oceanic Accordion */
+.ocean-accordion details {
+  background: rgba(4, 17, 36, 0.88);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 1rem;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ocean-accordion details[open] {
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow: 0 0 20px rgba(0, 242, 254, 0.12);
+}
+
+.ocean-accordion summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.ocean-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.ocean-accordion summary::before {
+  content: "";
+  inline-size: 0.6rem;
+  block-size: 0.6rem;
+  flex-shrink: 0;
+  border-right: 2px solid #38bdf8;
+  border-bottom: 2px solid #38bdf8;
+  rotate: -45deg;
+}
+
+.ocean-accordion details[open] > summary::before {
+  rotate: 45deg;
+}
+
+.ocean-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.ocean-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ocean-accordion summary::before {
+    transition: rotate 0.2s ease;
+  }
+
+  .ocean-accordion details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.3s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
 }

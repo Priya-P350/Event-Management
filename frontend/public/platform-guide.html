@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Platform Guide &amp; QR Pass Handbook | EventHub</title>
+  <meta name="description" content="Pure HTML5 interactive guide covering EventHub attendee registration, Razorpay checkout, single-use QR entry passes, and gate scanner workflows.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ocean-abyss: #020817;
+      --ocean-depth: #041124;
+      --ocean-card: rgba(7, 26, 52, 0.78);
+      --ocean-border: rgba(56, 189, 248, 0.25);
+      --aqua-glow: #00f2fe;
+      --cyan-bright: #38bdf8;
+      --cyan-deep: #0284c7;
+      --ice-foam: #e0f2fe;
+      --ocean-subtext: #94b8d6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: var(--ice-foam);
+      background-color: var(--ocean-abyss);
+      background-image:
+        radial-gradient(circle 600px at 15% 15%, rgba(0, 242, 254, 0.14), transparent 70%),
+        radial-gradient(circle 700px at 85% 65%, rgba(14, 165, 233, 0.12), transparent 65%),
+        linear-gradient(180deg, #030d1d 0%, #041124 45%, #020817 100%);
+      line-height: 1.6;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85em;
+      background: rgba(56, 189, 248, 0.12);
+      color: #67e8f9;
+      padding: 0.15rem 0.45rem;
+      border-radius: 0.4rem;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Header & Nav */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(2, 13, 26, 0.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--ocean-border);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--ice-foam);
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand span {
+      color: var(--cyan-bright);
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-list a {
+      display: inline-block;
+      padding: 0.5rem 0.9rem;
+      border-radius: 0.75rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ocean-subtext);
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .nav-list a:hover,
+    .nav-list a[aria-current="page"] {
+      color: var(--ice-foam);
+      background: rgba(56, 189, 248, 0.14);
+      border-color: var(--ocean-border);
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--ocean-abyss);
+      background: linear-gradient(135deg, var(--aqua-glow), var(--cyan-deep));
+      border: 1px solid var(--cyan-bright);
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(0, 242, 254, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 24px rgba(0, 242, 254, 0.45);
+    }
+
+    .secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.2rem;
+      border-radius: 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ice-foam);
+      background: var(--ocean-depth);
+      border: 1px solid var(--ocean-border);
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .secondary-btn:hover {
+      border-color: var(--cyan-bright);
+      background: rgba(6, 182, 212, 0.15);
+    }
+
+    main {
+      padding: 3rem 0 4.5rem;
+      display: grid;
+      gap: 3rem;
+    }
+
+    .hero-card {
+      background: var(--ocean-card);
+      border: 1px solid var(--ocean-border);
+      border-radius: 1.5rem;
+      padding: 2.25rem;
+      box-shadow: 0 20px 40px rgba(2, 8, 23, 0.6);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 0.3rem 0.85rem;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cyan-bright);
+      background: var(--ocean-depth);
+      border: 1px solid var(--ocean-border);
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      margin: 0 0 0.9rem;
+      font-size: clamp(1.85rem, 3.5vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--ice-foam);
+    }
+
+    h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--cyan-bright);
+    }
+
+    .lead {
+      color: var(--ocean-subtext);
+      max-width: 65ch;
+      margin: 0 0 1.5rem;
+      font-size: 0.98rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 900px) {
+      .layout-grid {
+        grid-template-columns: 2fr 1fr;
+        align-items: start;
+      }
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .info-card {
+      background: var(--ocean-depth);
+      border: 1px solid var(--ocean-border);
+      border-radius: 1rem;
+      padding: 1.35rem;
+    }
+
+    .info-card p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--ocean-subtext);
+    }
+
+    /* Native Accordion Styling (<details> & <summary>) */
+    .accordion {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .accordion details {
+      background: var(--ocean-depth);
+      border: 1px solid var(--ocean-border);
+      border-radius: 1rem;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .accordion details[open] {
+      border-color: var(--cyan-bright);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.14);
+    }
+
+    .accordion summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1.05rem 1.25rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ice-foam);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .accordion summary::before {
+      content: "";
+      inline-size: 0.65rem;
+      block-size: 0.65rem;
+      flex-shrink: 0;
+      border-right: 2px solid var(--cyan-bright);
+      border-bottom: 2px solid var(--cyan-bright);
+      transform-origin: center;
+      rotate: -45deg;
+    }
+
+    .accordion details[open] > summary::before {
+      rotate: 45deg;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .accordion summary::before {
+        transition: rotate 0.2s ease;
+      }
+
+      .accordion details::details-content {
+        transition: block-size 0.3s ease-in-out, content-visibility 0.3s ease-in-out allow-discrete;
+      }
+    }
+
+    .accordion details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+    }
+
+    .accordion details:not([open])::details-content {
+      block-size: 0;
+    }
+
+    .accordion-body {
+      padding: 0 1.25rem 1.15rem 2.65rem;
+      font-size: 0.875rem;
+      color: var(--ocean-subtext);
+    }
+
+    /* Definition List Sidebar */
+    aside.sidebar-panel {
+      background: var(--ocean-card);
+      border: 1px solid var(--ocean-border);
+      border-radius: 1.25rem;
+      padding: 1.5rem;
+    }
+
+    dl.role-list {
+      margin: 1rem 0 0;
+      display: grid;
+      gap: 1rem;
+    }
+
+    dl.role-list dt {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--cyan-bright);
+    }
+
+    dl.role-list dd {
+      margin: 0.2rem 0 0;
+      font-size: 0.825rem;
+      color: var(--ocean-subtext);
+    }
+
+    figure.arch-figure {
+      margin: 0;
+      padding: 1.25rem;
+      background: var(--ocean-depth);
+      border: 1px solid var(--ocean-border);
+      border-radius: 1rem;
+    }
+
+    figure.arch-figure pre {
+      margin: 0;
+      overflow-x: auto;
+      padding: 0.9rem;
+      border-radius: 0.75rem;
+      background: #01050f;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      font-size: 0.8rem;
+      color: #bae6fd;
+    }
+
+    figure.arch-figure figcaption {
+      margin-top: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--ocean-subtext);
+    }
+
+    /* Native Modal Dialog Styling */
+    dialog.guide-dialog {
+      max-width: 520px;
+      width: calc(100% - 2rem);
+      padding: 1.75rem;
+      border-radius: 1.25rem;
+      background: #041124;
+      color: var(--ice-foam);
+      border: 1px solid var(--cyan-bright);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 30px rgba(0, 242, 254, 0.2);
+    }
+
+    dialog.guide-dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog.guide-dialog::backdrop {
+      background: rgba(2, 8, 23, 0.78);
+      backdrop-filter: blur(6px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    dialog.guide-dialog h1 {
+      font-size: 1.35rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .checklist {
+      padding-left: 1.2rem;
+      margin: 0.75rem 0 1.25rem;
+      color: var(--ocean-subtext);
+      font-size: 0.9rem;
+    }
+
+    .checklist li {
+      margin-bottom: 0.45rem;
+    }
+
+    .dialog-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+    }
+
+    footer.site-footer {
+      border-top: 1px solid var(--ocean-border);
+      background: rgba(2, 8, 23, 0.92);
+      padding: 2rem 0;
+      font-size: 0.825rem;
+      color: var(--ocean-subtext);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    .footer-links a {
+      color: var(--cyan-bright);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">EVENT<span>HUB</span></a>
+      <nav aria-label="Primary HTML Guide Navigation">
+        <ul class="nav-list">
+          <li><a href="/">Home (React App)</a></li>
+          <li><a href="/events">Explore Events</a></li>
+          <li><a href="/platform-guide.html" aria-current="page">Platform Guide</a></li>
+          <li><a href="/event-policies.html">Policies</a></li>
+          <li><a href="/register">Register</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-card" aria-labelledby="guide-title">
+      <span class="eyebrow">HTML5 Native Interactive Handbook</span>
+      <h1 id="guide-title">EventHub Platform Guide &amp; QR Pass Architecture</h1>
+      <p class="lead">
+        This page is built with pure semantic HTML5 alongside the React frontend. Explore how email OTP registration, Razorpay event booking, single-use QR generation, and gate scanner check-ins work together.
+      </p>
+      <div class="hero-actions">
+        <a href="/events" class="cta-btn">Browse Live Events</a>
+        <button type="button" id="open-checklist-btn" class="secondary-btn">Open Gate Entry Checklist</button>
+      </div>
+    </section>
+
+    <div class="layout-grid">
+      <div style="display: grid; gap: 2.25rem;">
+        <section aria-labelledby="workflow-heading">
+          <h2 id="workflow-heading">End-to-End Platform Workflow</h2>
+          <div class="card-grid">
+            <article class="info-card">
+              <h3>1. OTP Email Verification</h3>
+              <p>Every account registration verifies email ownership with a 6-digit OTP via Resend before creating the user profile.</p>
+            </article>
+            <article class="info-card">
+              <h3>2. Event Selection &amp; Payment</h3>
+              <p>Attendees browse active events and confirm free passes or complete paid tickets securely through Razorpay.</p>
+            </article>
+            <article class="info-card">
+              <h3>3. Single-Use QR Dispatch</h3>
+              <p>A cryptographic ticket token QR pass is generated and emailed directly to the attendee's inbox.</p>
+            </article>
+            <article class="info-card">
+              <h3>4. Atomic Gate Verification</h3>
+              <p>Organizers or gate staff scan the QR at entry; once admitted, the pass automatically expires to block reuse.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="accordion" aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
+
+          <details open>
+            <summary>How do I get my Event QR Pass after registering?</summary>
+            <div class="accordion-body">
+              <p>First register and verify your email with the 6-digit OTP. Then choose any event on the <a href="/events" style="color:#38bdf8;">Explore Events</a> page, complete booking (or Razorpay checkout for paid events), and your single-use QR ticket appears immediately on screen and in your email.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Can one QR ticket be scanned more than once at the gate?</summary>
+            <div class="accordion-body">
+              <p>No. EventHub uses atomic database check-ins. When an event organizer or gate scanner verifies your QR code, the ticket status transitions to <code>used</code> / <code>expired</code> so duplicate scans are rejected automatically.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Who is allowed to scan attendee QR codes?</summary>
+            <div class="accordion-body">
+              <p>Only authenticated <strong>Organizers (Event Admins)</strong> who created the event and authorized <strong>Gate Staff</strong> accounts can access the Gate Scanner console at <code>/scanner</code>.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>What if I forget my login password?</summary>
+            <div class="accordion-body">
+              <p>Visit <a href="/forgot-password" style="color:#38bdf8;">Account Recovery</a> from the Sign In page. You can either reset your password via a 6-digit email OTP or request temporary login credentials directly in your inbox.</p>
+            </div>
+          </details>
+        </section>
+
+        <figure class="arch-figure">
+          <figcaption id="qr-payload-caption" style="margin-top:0; margin-bottom:0.6rem; font-weight:700; color:#e0f2fe;">
+            Verification Format: EventHub Ticket Payload
+          </figcaption>
+          <pre role="region" aria-labelledby="qr-payload-caption" tabindex="0"><code>EVENTHUB-VERIFY:&lt;TICKET_NUMBER&gt;:&lt;SECURE_TOKEN&gt;</code></pre>
+          <figcaption>
+            Sensitive user details are never stored inside raw QR text; verification always executes server-side.
+          </figcaption>
+        </figure>
+      </div>
+
+      <aside class="sidebar-panel" aria-labelledby="roles-heading">
+        <h2 id="roles-heading" style="font-size:1.2rem;">Platform Roles</h2>
+        <dl class="role-list">
+          <div>
+            <dt>Attendee (Guest)</dt>
+            <dd>Explores events, purchases passes, receives email QR tickets, and tracks past attendance.</dd>
+          </div>
+          <div>
+            <dt>Organizer (Event Admin)</dt>
+            <dd>Creates events, manages ticket pricing, monitors registrations, and scans passes for own events.</dd>
+          </div>
+          <div>
+            <dt>Gate Staff (Scanner)</dt>
+            <dd>Operates live camera QR scanning at venue checkpoints with instant validation feedback.</dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="entry-checklist-dialog" class="guide-dialog" closedby="any" aria-labelledby="checklist-dialog-title">
+    <h1 id="checklist-dialog-title">Venue Gate Entry Checklist</h1>
+    <ul class="checklist">
+      <li>Carry your digital QR ticket from email or your EventHub Dashboard.</li>
+      <li>Keep screen brightness high so the gate camera reads your QR immediately.</li>
+      <li>Remember each QR pass is single-use and expires upon successful scan.</li>
+      <li>Arrive 15 minutes early for paid &amp; ITI vocational trade events.</li>
+    </ul>
+    <form method="dialog" class="dialog-actions">
+      <button type="submit" value="close" class="cta-btn" autofocus>Got It</button>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p style="margin:0;">&copy; 2026 EventHub Platform. Semantic HTML5 Handbook.</p>
+      <div class="footer-links">
+        <a href="/">React Home</a>
+        <a href="/event-policies.html#privacy">Privacy Policy</a>
+        <a href="/event-policies.html#terms">Terms</a>
+        <a href="/event-policies.html#refund">Refund Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const checklistDialog = document.getElementById('entry-checklist-dialog');
+    const openChecklistBtn = document.getElementById('open-checklist-btn');
+
+    if (openChecklistBtn && checklistDialog) {
+      openChecklistBtn.addEventListener('click', () => {
+        checklistDialog.showModal();
+      });
+
+      checklistDialog.addEventListener('close', () => {
+        checklistDialog.returnValue = '';
+      });
+
+      // Fallback for browsers without native dialog closedby="any"
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const isOutside = (e, dialog) => {
+          const r = dialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        let pressedOutside = false;
+        checklistDialog.addEventListener('pointerdown', (e) => {
+          pressedOutside = isOutside(e, checklistDialog);
+        });
+        checklistDialog.addEventListener('pointerup', (e) => {
+          if (pressedOutside && isOutside(e, checklistDialog)) {
+            checklistDialog.close();
+          }
+        });
+      }
+    }
+  </script>
+</body>
+</html>

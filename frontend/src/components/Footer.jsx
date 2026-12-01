@@ -36,6 +36,7 @@ export const Footer = () => {
               <li><Link to="/dashboard/tickets" className="hover:text-[#38bdf8] transition-colors">My QR Tickets</Link></li>
               <li><Link to="/dashboard/history" className="hover:text-[#38bdf8] transition-colors">Event History</Link></li>
               <li><Link to="/scanner" className="hover:text-[#38bdf8] transition-colors">Gate Staff Scanner</Link></li>
+              <li><a href="/platform-guide.html" className="hover:text-[#38bdf8] transition-colors">Platform Guide (HTML)</a></li>
             </ul>
           </div>
 
@@ -54,9 +55,9 @@ export const Footer = () => {
           <div className="space-y-3">
             <h4 className="text-[#e0f2fe] font-bold text-sm tracking-wider uppercase">Legal & Contact</h4>
             <ul className="space-y-2 text-xs">
-              <li><a href="#privacy" className="hover:text-[#38bdf8] transition-colors">Privacy Policy</a></li>
-              <li><a href="#terms" className="hover:text-[#38bdf8] transition-colors">Terms of Service</a></li>
-              <li><a href="#refund" className="hover:text-[#38bdf8] transition-colors">Refund & Cancellation Policy</a></li>
+              <li><a href="/event-policies.html#privacy" className="hover:text-[#38bdf8] transition-colors">Privacy Policy</a></li>
+              <li><a href="/event-policies.html#terms" className="hover:text-[#38bdf8] transition-colors">Terms of Service</a></li>
+              <li><a href="/event-policies.html#refund" className="hover:text-[#38bdf8] transition-colors">Refund & Cancellation Policy</a></li>
               <li><a href="mailto:support@eventhub.com" className="hover:text-[#38bdf8] transition-colors">Support: support@eventhub.com</a></li>
             </ul>
           </div>

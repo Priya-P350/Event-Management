@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Policies, Terms &amp; Refund Guidelines | EventHub</title>
+  <meta name="description" content="Privacy Policy, Terms of Service, and Refund & Cancellation guidelines for the EventHub ticketing platform.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <style>
+    :root {
+      --ocean-abyss: #020817;
+      --ocean-depth: #041124;
+      --ocean-border: rgba(56, 189, 248, 0.25);
+      --aqua-glow: #00f2fe;
+      --cyan-bright: #38bdf8;
+      --ice-foam: #e0f2fe;
+      --ocean-subtext: #94b8d6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #030d1d 0%, #041124 45%, #020817 100%);
+      color: var(--ice-foam);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    header.site-header {
+      border-bottom: 1px solid var(--ocean-border);
+      background: rgba(2, 13, 26, 0.9);
+      backdrop-filter: blur(14px);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 0;
+    }
+
+    .brand {
+      color: var(--ice-foam);
+      text-decoration: none;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      font-size: 1.15rem;
+    }
+
+    .brand span {
+      color: var(--cyan-bright);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      color: var(--ocean-subtext);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: var(--cyan-bright);
+    }
+
+    main {
+      padding: 3rem 0 4rem;
+      display: grid;
+      gap: 2rem;
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      font-weight: 800;
+    }
+
+    .subtitle {
+      color: var(--ocean-subtext);
+      margin: 0 0 1rem;
+      font-size: 0.95rem;
+    }
+
+    article.policy-card {
+      background: rgba(7, 26, 52, 0.65);
+      border: 1px solid var(--ocean-border);
+      border-radius: 1.25rem;
+      padding: 1.75rem;
+      scroll-margin-top: 2rem;
+    }
+
+    article.policy-card h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.3rem;
+      color: var(--cyan-bright);
+    }
+
+    article.policy-card p,
+    article.policy-card li {
+      color: var(--ocean-subtext);
+      font-size: 0.92rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--ocean-border);
+      padding: 1.75rem 0;
+      font-size: 0.825rem;
+      color: var(--ocean-subtext);
+    }
+
+    .footer-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .back-link {
+      color: var(--aqua-glow);
+      text-decoration: none;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">EVENT<span>HUB</span></a>
+      <nav aria-label="Policy Navigation">
+        <ul>
+          <li><a href="#privacy">Privacy Policy</a></li>
+          <li><a href="#terms">Terms of Service</a></li>
+          <li><a href="#refund">Refund Policy</a></li>
+          <li><a href="/platform-guide.html">Platform Guide</a></li>
+          <li><a href="/">Back to App</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div>
+      <h1>EventHub Legal &amp; Ticketing Policies</h1>
+      <p class="subtitle">Official semantic HTML documentation for attendee privacy, pass usage terms, and Razorpay cancellations.</p>
+    </div>
+
+    <article id="privacy" class="policy-card">
+      <h2>Privacy Policy</h2>
+      <p>EventHub collects only the essential attendee information needed to verify account ownership (via Email OTP), issue event tickets, and validate entry at the venue gate.</p>
+      <ul>
+        <li>Passwords are hashed with <code>bcrypt</code> and never stored in plaintext.</li>
+        <li>QR codes contain opaque server-verified tokens rather than raw personal data.</li>
+        <li>Email communications are restricted to OTP verification, QR passes, and password recovery.</li>
+      </ul>
+    </article>
+
+    <article id="terms" class="policy-card">
+      <h2>Terms of Service</h2>
+      <p>By registering on EventHub, attendees, event organizers, and gate staff agree to use passes responsibly:</p>
+      <ul>
+        <li>Every QR ticket is strictly <strong>single-use</strong> and expires automatically upon successful gate check-in.</li>
+        <li>Event organizers may scan only the attendees registered for events they manage.</li>
+        <li>Sharing or duplicating a QR pass after check-in will result in automatic gate rejection.</li>
+      </ul>
+    </article>
+
+    <article id="refund" class="policy-card">
+      <h2>Refund &amp; Cancellation Policy</h2>
+      <p>Paid event registrations processed via Razorpay follow the cancellation rules set by the respective event organizer:</p>
+      <ul>
+        <li>Verified payment disputes and duplicate charges are reviewed within 5–7 business days.</li>
+        <li>Tickets already scanned and marked admitted at the event gate are non-refundable.</li>
+        <li>For assistance, contact <a href="mailto:support@eventhub.com" style="color:#38bdf8;">support@eventhub.com</a> with your Ticket Number.</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-flex">
+      <span>&copy; 2026 EventHub Platform. All rights reserved.</span>
+      <a href="/" class="back-link">&larr; Return to EventHub</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -42,8 +42,7 @@ import { AdminPayments } from './pages/admin/AdminPayments';
 import { AdminAttendance } from './pages/admin/AdminAttendance';
 import { AdminGallery } from './pages/admin/AdminGallery';
 
-// Custom Cursor & Ambient Ocean
-import { CustomCursor } from './components/CustomCursor';
+// Ambient Ocean
 import { OceanAmbient } from './components/OceanAmbient';
 
 export default function App() {
@@ -51,7 +50,6 @@ export default function App() {
     <AuthProvider>
       <ToastProvider>
         <OceanAmbient />
-        <CustomCursor />
         <Routes>
           {/* Public Routes */}
           <Route element={<PublicLayout />}>

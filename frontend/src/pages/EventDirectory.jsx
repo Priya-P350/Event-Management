@@ -64,14 +64,15 @@ export const EventDirectory = () => {
         )}
       </div>
 
-      {/* Filter & Search Bar */}
-      <div className="bg-[#041124]/90 border border-cyan-500/25 p-4 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-4 shadow-xl backdrop-blur-md">
+      {/* Semantic HTML <search> Filter & Search Bar */}
+      <search className="bg-[#041124]/90 border border-cyan-500/25 p-4 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-4 shadow-xl backdrop-blur-md">
         
         {/* Category Pills */}
         <div className="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 no-scrollbar">
           {categories.map((cat) => (
             <button
               key={cat}
+              type="button"
               onClick={() => setCategory(cat)}
               className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer ${
                 category === cat
@@ -84,18 +85,28 @@ export const EventDirectory = () => {
           ))}
         </div>
 
-        {/* Search Input */}
+        {/* Search Input with native HTML <datalist> suggestions */}
         <form onSubmit={handleSearchSubmit} className="relative w-full md:w-72">
+          <label htmlFor="event-directory-search" className="sr-only">Search events and venues</label>
           <input
-            type="text"
+            id="event-directory-search"
+            type="search"
+            list="event-search-suggestions"
             placeholder="Search ITI trades, events, venues..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="w-full bg-[#020817] border border-cyan-500/25 rounded-xl pl-10 pr-4 py-2 text-xs text-[#e0f2fe] placeholder-[#94b8d6]/60 focus:outline-none focus:border-cyan-400 transition-colors"
           />
-          <Search className="w-4 h-4 text-[#38bdf8] absolute left-3 top-2.5" />
+          <datalist id="event-search-suggestions">
+            <option value="Tech Summit" />
+            <option value="ITI" />
+            <option value="Workshop" />
+            <option value="Music" />
+            <option value="Business" />
+          </datalist>
+          <Search className="w-4 h-4 text-[#38bdf8] absolute left-3 top-2.5 pointer-events-none" />
         </form>
-      </div>
+      </search>
 
       {/* Events Production Grid */}
       {loading ? (

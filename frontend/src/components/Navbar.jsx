@@ -63,6 +63,13 @@ export const Navbar = () => {
               Explore Events
             </Link>
 
+            <a
+              href="/platform-guide.html"
+              className="px-4 py-2 rounded-xl text-sm font-semibold text-[#94b8d6] hover:text-[#e0f2fe] hover:bg-cyan-950/40 border border-transparent hover:border-cyan-500/30 transition-all duration-200"
+            >
+              Guide
+            </a>
+
             {isAuthenticated && (
               <>
                 <Link
@@ -201,6 +208,13 @@ export const Navbar = () => {
           >
             Explore Events
           </Link>
+          <a
+            href="/platform-guide.html"
+            onClick={() => setMobileMenuOpen(false)}
+            className="block px-4 py-2.5 rounded-xl text-sm font-medium text-[#e0f2fe] hover:bg-cyan-950/40"
+          >
+            Platform Guide (HTML)
+          </a>
 
           {isAuthenticated ? (
             <>
